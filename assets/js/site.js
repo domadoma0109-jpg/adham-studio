@@ -58,19 +58,32 @@
   function apply() {
     var words = norm(input.value).split(' ').filter(Boolean);
     var shown = 0;
+    var queryCounts = { all: 0, ugc: 0, cin: 0 };
 
     index.forEach(function (it) {
-      var okSec = activeSec === 'all' || it.sec === activeSec;
       var okQ = words.every(function (w) { return it.hay.indexOf(w) !== -1; });
+      if (okQ) {
+        queryCounts.all++;
+        if (queryCounts[it.sec] !== undefined) queryCounts[it.sec]++;
+      }
+      var okSec = activeSec === 'all' || it.sec === activeSec;
       var on = okSec && okQ;
       it.el.hidden = !on;
       if (on) shown++;
     });
 
-    // hide a whole section when the filter leaves it empty
+    chips.forEach(function (chip) {
+      var slot = $('.n', chip);
+      if (slot) slot.textContent = String(queryCounts[chip.getAttribute('data-filter')] || 0);
+    });
+
+    // hide a whole section when the filter leaves it empty, and keep its
+    // visible counter in sync with search/filter results
     sections.forEach(function (sec) {
-      var any = $$('.vcard', sec).some(function (c) { return !c.hidden; });
-      sec.hidden = !any;
+      var visible = $$('.vcard', sec).filter(function (c) { return !c.hidden; }).length;
+      sec.hidden = visible === 0;
+      var badge = $('.vsec-count', sec);
+      if (badge) badge.textContent = arabicCount(visible);
     });
 
     countEl.textContent = arabicCount(shown);
@@ -121,6 +134,7 @@
     playing.video.remove();
     playing.btn.hidden = false;
     playing.poster.hidden = false;
+    if (playing.thumb) playing.thumb.classList.remove('is-playing');
     playing = null;
   }
 
@@ -139,10 +153,12 @@
       video.src = btn.getAttribute('data-video');
       video.setAttribute('aria-label', btn.getAttribute('aria-label'));
       thumb.appendChild(video);
+      thumb.classList.add('is-playing');
+      video.addEventListener('ended', stopPlaying);
       poster.hidden = true;
       btn.hidden = true;
       video.play().catch(function () {});
-      playing = { video: video, btn: btn, poster: poster };
+      playing = { video: video, btn: btn, poster: poster, thumb: thumb };
     });
   });
 
