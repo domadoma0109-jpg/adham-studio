@@ -414,3 +414,33 @@ html{scroll-behavior:smooth}
   box-shadow:0 3px 0 #0F0A20}
 .step h3{font-family:var(--font-display);font-weight:800;font-size:17.5px;line-height:1.5;margin-top:4px}
 .step p{color:var(--ink-muted);font-size:14.5px;line-height:1.85}
+
+/* ---------- studio showreel (own piece, above the video rows) ---------- */
+.reel{position:relative;margin:18px 0 10px;border-radius:var(--radius-lg);isolation:isolate}
+.reel::before{content:'';position:absolute;inset:0;border-radius:inherit;background:#0A0814;
+  transform:translate(-7px,9px);z-index:-1;box-shadow:0 26px 40px -26px rgba(10,8,20,.75)}
+.reel-face{position:relative;border-radius:inherit;padding:16px;display:grid;gap:16px;align-items:center;
+  grid-template-columns:minmax(0,1fr);
+  background:linear-gradient(300deg,#2A2148 0%,#221B3A 55%,#3B2F66 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12);overflow:hidden}
+.reel-media{width:min(184px,56%);margin-inline:auto}
+.reel-face::after{content:'';position:absolute;inset-inline-start:-50px;top:-70px;width:190px;height:190px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.10);pointer-events:none}
+@media (min-width:620px){
+  .reel-face{grid-template-columns:minmax(0,206px) minmax(0,1fr);padding:20px;gap:24px}
+  .reel-media{width:100%;margin-inline:0}
+}
+@media (min-width:1024px){
+  .reel{max-width:820px;margin-inline:auto}
+  .reel-face{grid-template-columns:minmax(0,250px) minmax(0,1fr);padding:24px;gap:30px}
+}
+.reel-media{box-shadow:0 2px 0 rgba(0,0,0,.4),0 18px 30px -20px rgba(0,0,0,.85)}
+.reel-copy{position:relative;z-index:1}
+.reel-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;
+  background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.45);color:var(--gold);
+  font-size:12px;font-weight:800;font-family:var(--font-display)}
+.reel-title{font-family:var(--font-display);font-weight:800;color:#fff;margin-top:10px;
+  font-size:clamp(19px,3.2vw,29px);line-height:1.45;text-wrap:pretty}
+.reel-desc{color:#CFC8E6;font-size:14.5px;line-height:1.85;margin-top:8px;max-width:46ch}
+.reel-meta{color:#A49CC4;font-size:12.5px;margin-top:10px;font-variant-numeric:tabular-nums}
+.reel-flag{background:var(--gold);color:var(--gold-ink);font-size:10.5px}
