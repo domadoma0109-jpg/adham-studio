@@ -26,8 +26,8 @@
   --s3-base:#B0295F; --s3-light:#F2739F; --s3-edge:#7E1C44;
   --s4-base:#17794B; --s4-light:#43CF8C; --s4-edge:#0F5534;
 
-  --font-display:'Alexandria','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
-  --font-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
+  --font-display:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
 
   --radius:26px;
   --radius-lg:34px;
@@ -647,4 +647,53 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
 
 @media print{
   body.legal-print-preview main,body.legal-print-preview .preview-legal:not(:has(.legal-print-target)){display:none!important}
+}
+
+
+/* ---------- typography: Cairo display + Tajawal text ---------- */
+body{font-family:var(--font-body);font-weight:400;line-height:1.78;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:var(--font-body)}
+strong,b{font-weight:800}
+
+.brand,.footer-brand,.legal-brand{font-family:var(--font-display);font-weight:900;line-height:1.25}
+.nav a,.mobile-menu a{font-family:var(--font-body);font-weight:700;line-height:1.45}
+.btn,.slab-cta,.vcta,.legal-tool-btn{font-family:var(--font-body);font-weight:800;line-height:1.4}
+.btn{font-size:15.5px}
+.addons-actions .offer-actions .btn{font-size:14.5px;line-height:1.4}
+
+.eyebrow,.kicker,.chip,.hero-note,.results-count,.about-points span{font-family:var(--font-body);font-weight:700}
+.hero-title,.sec-title,.vsec-title,.slab-title,.offer-title,.contact-title,.legal-wrap h1{
+  font-family:var(--font-display);font-weight:900;letter-spacing:0}
+.hero-title{font-size:clamp(30px,6.2vw,52px);line-height:1.32}
+.sec-title{font-size:clamp(23px,4.2vw,35px);line-height:1.38}
+.vsec-title{font-size:clamp(22px,4vw,31px);line-height:1.38}
+.slab-title,.offer-title{line-height:1.34}
+.contact-title{line-height:1.38}
+.hero-sub{line-height:1.88}
+.sec-sub,.vsec-desc{line-height:1.82}
+
+.price-group,.price-card h3,.included-box h3,.addons-box h3,.step h3,.why-card h3,
+.faq summary,.vtitle,.empty h3,.footer-col h2,.legal-wrap h2,.legal-section summary{
+  font-family:var(--font-display);font-weight:800;letter-spacing:0}
+.price-group{font-size:21px;line-height:1.45}
+.price-card h3{font-size:18.5px;line-height:1.45}
+.price strong{font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1.25;
+  font-variant-numeric:tabular-nums}
+.price-old,.contact-phone{font-variant-numeric:tabular-nums}
+.price-meta,.price-note,.addons-list,.step p,.why-card p,.faq details p,.about-copy p{line-height:1.78}
+.faq summary{font-size:16.5px;line-height:1.55}
+.vtitle{line-height:1.48}
+
+.legal-wrap h1{font-size:clamp(26px,4vw,37px);line-height:1.42}
+.legal-section summary{font-size:17px;line-height:1.52}
+.legal-wrap p,.legal-wrap li{line-height:1.9}
+.legal-tools-note{line-height:1.75}
+
+@media (max-width:520px){
+  .hero-title{font-size:30px;line-height:1.34}
+  .sec-title{font-size:23.5px}
+  .price strong{font-size:27px}
+  .btn{font-size:15px}
+  .addons-actions .offer-actions .btn{font-size:14px}
+  .legal-section summary{font-size:16.5px}
 }

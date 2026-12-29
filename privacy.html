@@ -9,6 +9,9 @@
 <link rel="canonical" href="https://domadoma0109-jpg.github.io/adham-studio/privacy.html">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo-icon.svg">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -93,7 +96,7 @@
     clone.querySelectorAll('.legal-tools,.legal-nav,script,.legal-brand img').forEach(function(el){el.remove()});
     clone.querySelectorAll('details').forEach(function(el){el.open=true});
     var title=(wrap.querySelector('h1')||{}).textContent||'Adham Studio';
-    var doc='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>'+title+'</title><style>body{font-family:Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;line-height:1.95;color:#221B3A}h1{font-size:28px}summary{font-size:19px;font-weight:700;margin-top:24px;list-style:none}.legal-callout{background:#FFF7E6;border:1px solid #FFD98A;border-radius:14px;padding:14px 18px}a{color:#0E7C86}</style></head><body>'+clone.outerHTML+'</body></html>';
+    var doc='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>'+title+'</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><style>body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;line-height:1.9;color:#221B3A}h1{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:30px;font-weight:900;line-height:1.45}summary{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:19px;font-weight:800;margin-top:24px;list-style:none}.legal-callout{background:#FFF7E6;border:1px solid #FFD98A;border-radius:14px;padding:14px 18px}a{color:#0E7C86}</style></head><body>'+clone.outerHTML+'</body></html>';
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));
     a.download=dl.getAttribute('data-filename')||'Adham-Studio.html';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);

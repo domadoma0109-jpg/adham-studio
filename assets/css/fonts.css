@@ -1,0 +1,10 @@
+/* Adham Studio typography
+   Cairo: youthful, confident display headings and prices.
+   Tajawal: clean Arabic body text, navigation, and buttons.
+   System fallbacks keep the page readable if Google Fonts is unavailable. */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+
+:root{
+  --font-display:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
