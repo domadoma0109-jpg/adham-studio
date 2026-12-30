@@ -697,3 +697,23 @@ strong,b{font-weight:800}
   .addons-actions .offer-actions .btn{font-size:14px}
   .legal-section summary{font-size:16.5px}
 }
+
+/* ===== floating WhatsApp, trust stats, order form, service pages ===== */
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;display:flex;align-items:center;gap:8px;background:#25D366;color:#0B3D1F;font-family:var(--font-display);font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(18,163,76,.75);text-decoration:none}
+.wa-float svg{width:24px;height:24px}
+.wa-float:hover{transform:translateY(-2px)}
+.trust-stats{padding:8px 0 4px}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust-card{background:#fff;border:1px solid rgba(34,27,58,.08);border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 8px 20px -14px rgba(34,27,58,.35)}
+.trust-num{font-family:var(--font-display);font-weight:900;font-size:30px;color:#221B3A;font-variant-numeric:tabular-nums}
+.trust-label{color:#5b5470;font-weight:700;margin-top:4px}
+.order-form{background:#fff;border:1px solid rgba(34,27,58,.08);border-radius:22px;padding:24px;box-shadow:0 14px 30px -18px rgba(34,27,58,.4)}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order-field{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#221B3A}
+.order-field--wide{grid-column:1/-1}
+.order-field input,.order-field select,.order-field textarea{font:inherit;font-weight:500;padding:12px 14px;border:1.5px solid rgba(34,27,58,.18);border-radius:12px;background:#FBF8F2;color:#221B3A}
+.order-field input:focus,.order-field select:focus,.order-field textarea:focus{outline:2px solid #C9A227;border-color:transparent}
+.order-note{color:#5b5470;margin:14px 0}
+.service-hero{padding:44px 0 10px}
+.service-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+@media (max-width:640px){.trust-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}.trust-num{font-size:21px}.trust-label{font-size:13px}.order-grid{grid-template-columns:1fr}.wa-float span{display:none}.wa-float{padding:14px}}

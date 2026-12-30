@@ -46,8 +46,8 @@
       <span>Adham <span class="brand-studio">Studio</span></span>
     </a>
     <nav class="nav" aria-label="أقسام الموقع">
-      <a href="#ugc">UGC</a>
-      <a href="#cin">سينمائي</a>
+      <a href="ugc.html">UGC</a>
+      <a href="cinematic.html">سينمائي</a>
       <a href="#prices">الأسعار</a>
       <a href="#process">خطوات الشغل</a>
       <a href="#about">عن ادهم</a>
@@ -66,8 +66,8 @@
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <div class="container"><ul>
-      <li><a href="#ugc">AI UGC Ads</a></li>
-      <li><a href="#cin">AI Cinematic Commercials</a></li>
+      <li><a href="ugc.html">AI UGC Ads</a></li>
+      <li><a href="cinematic.html">AI Cinematic Commercials</a></li>
       <li><a href="#prices">الأسعار</a></li>
       <li><a href="#process">خطوات الشغل</a></li>
       <li><a href="#about">عن ادهم</a></li>
@@ -111,19 +111,27 @@
         <div class="fan">
           <div class="fan-card fan-card--1">
             <div class="fc-top"><span class="fc-type">UGC</span><span class="fc-size"><bdi>0:31</bdi></span></div>
-            <div class="fc-art"><img src="assets/poster/c02.jpg" alt="" width="480" height="854"></div>
+            <div class="fc-art"><img loading="lazy" decoding="async" src="assets/poster/c02.jpg" alt="" width="480" height="854"></div>
           </div>
           <div class="fan-card fan-card--2">
             <div class="fc-top"><span class="fc-type">CINEMATIC</span><span class="fc-size"><bdi>0:32</bdi></span></div>
-            <div class="fc-art"><img src="assets/poster/c01.jpg" alt="" width="480" height="854"></div>
+            <div class="fc-art"><img loading="lazy" decoding="async" src="assets/poster/c01.jpg" alt="" width="480" height="854"></div>
           </div>
           <div class="fan-card fan-card--3">
             <div class="fc-top"><span class="fc-type">UGC</span><span class="fc-size"><bdi>0:31</bdi></span></div>
-            <div class="fc-art"><img src="assets/poster/u03.jpg" alt="" width="480" height="854"></div>
+            <div class="fc-art"><img loading="lazy" decoding="async" src="assets/poster/u03.jpg" alt="" width="480" height="854"></div>
           </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="trust-stats" aria-label="أرقام تهمك">
+    <div class="container"><div class="trust-grid">
+      <div class="trust-card"><div class="trust-num" id="stat-videos">…</div><div class="trust-label">فيديو إعلاني في المعرض</div></div>
+      <div class="trust-card"><div class="trust-num"><bdi>48–72</bdi> ساعة</div><div class="trust-label">مدة التسليم غالباً</div></div>
+      <div class="trust-card"><div class="trust-num"><bdi>3</bdi> سنين</div><div class="trust-label">خبرة في المودريشن والجرافيك والفيديو</div></div>
+    </div></div>
   </section>
 
   <section class="library" id="work">
@@ -136,7 +144,7 @@
       <div class="reel" id="showreel-block">
         <div class="reel-face">
           <div class="reel-media vthumb">
-            <img class="vposter" src="assets/poster/reel.jpg" alt="شوريل ستوديو أدهم" width="480" height="854">
+            <img class="vposter" loading="lazy" decoding="async" src="assets/poster/reel.jpg" alt="شوريل ستوديو أدهم" width="480" height="854">
             <button class="vplay" type="button" data-video="assets/video/showreel.mp4" aria-label="شغّل شوريل ستوديو أدهم"><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .5.5.8.9.6l10.4-6.8c.4-.2.4-.8 0-1L8.9 4.6c-.4-.2-.9.1-.9.6z"/></svg></span></button>
             <span class="vdur">0:40</span>
             <span class="vbadge reel-flag">Showreel</span>
@@ -342,6 +350,38 @@
     </div>
   </section>
 
+  <section class="order" id="order">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">اطلب إعلانك</span>
+        <h2 class="sec-title">املأ الطلب وهنكمل على واتساب</h2>
+        <p class="sec-sub">اكتب بيانات طلبك، وهنجهز لك رسالة جاهزة تتبعت على واتساب ادهم مباشرة.</p>
+      </div>
+      <form class="order-form" id="order-form">
+        <div class="order-grid">
+          <label class="order-field">اسمك<input name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد" required></label>
+          <label class="order-field">نوع الخدمة<select name="service" required>
+            <option value="إعلان UGC بشخص يقدّم المنتج">إعلان UGC بشخص يقدّم المنتج</option>
+            <option value="إعلان سينمائي">إعلان سينمائي</option>
+            <option value="الباقة المزدوجة (UGC + سينمائي)">الباقة المزدوجة (UGC + سينمائي)</option>
+            <option value="الباكدج الشهري">الباكدج الشهري</option>
+            <option value="مش متأكد، عايز ترشيح">مش متأكد، عايز ترشيح</option>
+          </select></label>
+          <label class="order-field">المنتج أو المحل<input name="product" type="text" placeholder="مثال: محل عطور / منتج عناية بالبشرة" required></label>
+          <label class="order-field">مدة الفيديو<select name="duration" required>
+            <option value="حتى 25 ثانية">حتى 25 ثانية</option>
+            <option value="حتى 40 ثانية">حتى 40 ثانية</option>
+            <option value="حتى 60 ثانية">حتى 60 ثانية</option>
+            <option value="حسب ترشيحكم">حسب ترشيحكم</option>
+          </select></label>
+          <label class="order-field order-field--wide">تفاصيل إضافية (اختياري)<textarea name="details" rows="3" placeholder="أي حاجة عايزنا نعرفها عن المنتج أو الجمهور أو موعد التسليم"></textarea></label>
+        </div>
+        <p class="order-note">بالضغط على الزر هيتفتح واتساب برسالة جاهزة فيها بيانات طلبك، وانت اللي هتدوس إرسال بنفسك. مفيش بيانات بتتحفظ على الموقع.</p>
+        <button class="btn btn-wa" type="submit">ابعت الطلب على واتساب</button>
+      </form>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="container">
       <div class="contact-box">
@@ -372,8 +412,8 @@
       <div class="footer-col">
         <h2>الشغل</h2>
         <nav class="footer-links" aria-label="أقسام الشغل">
-          <a href="#ugc">AI UGC Ads</a>
-          <a href="#cin">AI Cinematic Commercials</a>
+          <a href="ugc.html">AI UGC Ads</a>
+          <a href="cinematic.html">AI Cinematic Commercials</a>
           <a href="#prices">الأسعار</a>
           <a href="#process">خطوات الشغل</a>
           <a href="#faq">الأسئلة الشائعة</a>
@@ -400,5 +440,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 6 6L20 6"/></svg> <span id="toast-text">بدأ التحميل</span></div>
 
 <script src="assets/js/site.js" defer></script>
+<a class="wa-float" href="https://wa.me/201118249686?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" aria-label="كلّمنا على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg><span>واتساب</span></a>
 </body>
 </html>

@@ -38,7 +38,7 @@
     var badge = v.badge ? '<span class="vbadge">' + esc(v.badge) + '</span>' : '';
     var dur = v.duration ? '<span class="vdur">' + esc(v.duration) + '</span>' : '';
     var poster = v.poster
-      ? '<img class="vposter" src="' + esc(v.poster) + '" alt="' + esc(v.alt || v.title) + '" width="480" height="854" loading="lazy">'
+      ? '<img class="vposter" src="' + esc(v.poster) + '" alt="' + esc(v.alt || v.title) + '" width="480" height="854" loading="lazy" decoding="async">'
       : '<span class="vposter vposter--empty" aria-hidden="true"></span>';
     var dl = v.download !== null && v.video
       ? '<a class="vdl" href="' + esc(v.video) + '" download="' + esc(v.download || '') + '" aria-label="نزّل فيديو ' + esc(v.alt || v.title) + '">' + DL_SVG + '</a>'
@@ -144,7 +144,7 @@
         video.className = 'vplayer';
         video.setAttribute('controls', '');
         video.setAttribute('playsinline', '');
-        video.setAttribute('preload', 'auto');
+        video.setAttribute('preload', 'none');
         video.src = btn.getAttribute('data-video');
         video.setAttribute('aria-label', btn.getAttribute('aria-label'));
         thumb.appendChild(video);
@@ -186,6 +186,10 @@
         .filter(function (v) { return v.section === sec && v.visible !== false; })
         .map(cardHTML).join('');
     });
+    var statEl = $('#stat-videos');
+    if (statEl) statEl.textContent = String(videos.filter(function (v) {
+      return (v.section === 'ugc' || v.section === 'cin') && v.visible !== false;
+    }).length);
     var reel = videos.filter(function (v) { return v.section === 'reel'; })[0];
     var reelBlock = $('#showreel-block');
     if (reelBlock && reel && reel.visible === false) reelBlock.hidden = true;
@@ -230,6 +234,25 @@
     input.focus();
     input.select();
   });
+
+  /* ---------- order form -> WhatsApp message (no backend) ---------- */
+  var orderForm = $('#order-form');
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(orderForm);
+      var lines = [
+        'السلام عليكم، عايز أطلب فيديو إعلاني من Adham Studio',
+        'الاسم: ' + (f.get('name') || ''),
+        'نوع الخدمة: ' + (f.get('service') || ''),
+        'المنتج/المحل: ' + (f.get('product') || ''),
+        'مدة الفيديو: ' + (f.get('duration') || '')
+      ];
+      var details = (f.get('details') || '').toString().trim();
+      if (details) lines.push('تفاصيل: ' + details);
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    });
+  }
 
   /* ---------- owner entry: 5 quick taps on the logo ---------- */
   var brand = $('.brand');
