@@ -26,7 +26,7 @@
   <!-- بوابة الدخول -->
   <section class="panel gate" id="gate">
     <h1>دخول الأدمن</h1>
-    <p class="muted">الصفحة دي ليك إنت بس يا ادهم. الدخول بتوكن GitHub محدود الصلاحية للريبو ده بس، عشان قرارات الإظهار والإخفاء تتحفظ فعليًا على الموقع المنشور. التوكن بيقعد في جلسة المتصفح الحالية بس، ومش بيتحفظ في الموقع ولا بيتبعت لأي مكان غير GitHub.</p>
+    <p class="muted">الصفحة دي ليك إنت بس يا ادهم. الدخول بتوكن GitHub محدود الصلاحية للريبو ده بس، عشان قرارات الإظهار والإخفاء تتحفظ فعليًا على الموقع المنشور. لو فعّلت «افتكرني على الجهاز ده» التوكن هيتحفظ في المتصفح ده على جهازك بس، فتدخل على طول المرات الجاية من نفس المتصفح. ما تفعّلوش على جهاز مش بتاعك، وزرار «خروج» بيمسح التوكن المحفوظ نهائيًا من الجهاز. التوكن مش بيتحفظ في الموقع ولا بيتبعت لأي مكان غير GitHub.</p>
 
     <details class="howto">
       <summary>إزاي أعمل التوكن؟ (مرة واحدة)</summary>
@@ -41,6 +41,11 @@
     <form id="login-form">
       <label for="token">توكن GitHub</label>
       <input id="token" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_…" required>
+      <label class="remember-row" for="remember">
+        <input id="remember" type="checkbox" checked>
+        <span>افتكرني على الجهاز ده</span>
+      </label>
+      <p class="muted remember-note">لو شلت العلامة، التوكن هيقعد للجلسة الحالية بس وهتدخّله تاني لما تقفل المتصفح.</p>
       <button class="btn btn-dark" type="submit" id="login-btn">ادخل</button>
       <p class="status" id="login-status" role="status" aria-live="polite"></p>
     </form>

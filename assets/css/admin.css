@@ -49,6 +49,10 @@ input,select{min-height:48px;border:1.5px solid var(--line);border-radius:14px;p
   background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus{border-color:var(--s2-base);outline:none;box-shadow:0 0 0 3px rgba(91,63,176,.18)}
 #login-form{display:grid;gap:12px}
+.remember-row{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:48px;
+  border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:#fff}
+.remember-row input{width:22px;height:22px;min-height:0;flex:0 0 auto;accent-color:var(--s2-base);cursor:pointer}
+.remember-note{margin:0;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
   padding:0 22px;border-radius:99px;font-family:var(--font-display);font-weight:800;font-size:15px;
   border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}

@@ -1,8 +1,11 @@
 /* Adham Studio — private video admin.
    Login = a fine-grained GitHub token (Contents read/write on this repo only).
-   The token lives in sessionStorage for this tab session only and is sent
-   only to api.github.com. Saving writes assets/data/videos.json through the
-   GitHub Contents API, so visibility decisions go live on the published site.
+   With "remember me on this device" the token is kept in localStorage in this
+   browser only, so Adham enters directly next time from the same browser;
+   without it, the token lives in sessionStorage for the current session only.
+   Logout removes it from both stores. The token is sent only to
+   api.github.com. Saving writes assets/data/videos.json through the GitHub
+   Contents API, so visibility decisions go live on the published site.
    Preview mode (no token) can view/edit/export/import, but cannot publish. */
 (function () {
   'use strict';
@@ -16,8 +19,30 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  var TOKEN_KEY = 'adm-token';
+
+  function storedToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || ''; }
+    catch (e) { return ''; }
+  }
+  function persistToken(token, remember) {
+    try {
+      if (remember) {
+        localStorage.setItem(TOKEN_KEY, token);
+        sessionStorage.removeItem(TOKEN_KEY);
+      } else {
+        sessionStorage.setItem(TOKEN_KEY, token);
+        localStorage.removeItem(TOKEN_KEY);
+      }
+    } catch (e) { /* storage unavailable: token stays in memory for this page */ }
+  }
+  function forgetToken() {
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+
   var state = {
-    token: sessionStorage.getItem('adm-token') || '',
+    token: storedToken(),
     mode: null,            // 'token' | 'preview'
     data: null,            // {version, videos:[...]}
     sha: null,             // blob sha of videos.json on GitHub
@@ -203,6 +228,7 @@
     e.preventDefault();
     var token = $('#token').value.trim();
     if (!token) return;
+    var remember = !!($('#remember') && $('#remember').checked);
     state.token = token;
     state.mode = 'token';
     var btn = $('#login-btn');
@@ -211,7 +237,7 @@
     loadCatalogue()
       .then(function (data) {
         state.data = data;
-        sessionStorage.setItem('adm-token', token);
+        persistToken(token, remember);
         $('#token').value = '';
         setStatus($('#login-status'), '');
         showPanel();
@@ -233,21 +259,26 @@
   });
 
   $('#logout').addEventListener('click', function () {
-    sessionStorage.removeItem('adm-token');
+    forgetToken();
     state.token = ''; state.mode = null; state.data = null; state.sha = null; state.dirty = false;
+    $('#token').value = '';
     $('#panel').hidden = true;
     $('#gate').hidden = false;
     $('#logout').hidden = true;
+    setStatus($('#login-status'), 'خرجت، والتوكن اتمسح من الجهاز ده.', 'ok');
   });
 
-  /* Resume a token session in the same tab. */
+  /* Resume automatically when a token is remembered on this device
+     (localStorage) or still alive in this session (sessionStorage). */
   if (state.token) {
     state.mode = 'token';
+    setStatus($('#login-status'), 'لقينا دخول محفوظ على الجهاز ده، بندخّلك على طول…');
     loadCatalogue()
-      .then(function (data) { state.data = data; showPanel(); })
+      .then(function (data) { state.data = data; setStatus($('#login-status'), ''); showPanel(); })
       .catch(function () {
-        sessionStorage.removeItem('adm-token');
+        forgetToken();
         state.token = ''; state.mode = null;
+        setStatus($('#login-status'), 'الدخول المحفوظ ما بقاش صالح واتمسح من الجهاز. دخّل التوكن من جديد.', 'err');
       });
   }
 
