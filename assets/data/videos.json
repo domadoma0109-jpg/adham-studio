@@ -280,7 +280,7 @@
       "poster": "assets/poster/c08.jpg",
       "alt": "كانز مشروب غازي مثلج",
       "download": "Pepsi-Can-Cinematic-Ad-15s.mp4",
-      "visible": false
+      "visible": true
     },
     {
       "id": "showreel",
