@@ -269,6 +269,20 @@
       "visible": true
     },
     {
+      "id": "c08",
+      "section": "cin",
+      "title": "إعلان سينمائي لكانز مشروب غازي مثلج",
+      "desc": "لقطات ماكرو للندى والفوران والصب على التلج، بفويس أوفر وسلوجان أخير.",
+      "tags": "كانز مشروب غازي بيبسي تلج فوران سينمائي",
+      "badge": "جديد",
+      "duration": "0:15",
+      "video": "assets/video/c08.mp4",
+      "poster": "assets/poster/c08.jpg",
+      "alt": "كانز مشروب غازي مثلج",
+      "download": "Pepsi-Can-Cinematic-Ad-15s.mp4",
+      "visible": false
+    },
+    {
       "id": "showreel",
       "section": "reel",
       "title": "شوريل الاستوديو",
