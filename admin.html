@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة الفيديوهات — Adham Studio</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#F8F4ED">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-icon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<header class="adm-header">
+  <div class="container adm-bar">
+    <a class="brand" href="index.html" aria-label="Adham Studio — الموقع">
+      <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="640" height="402">
+      <span>Adham <span class="brand-studio">Studio</span></span>
+    </a>
+    <span class="adm-badge">إدارة خاصة</span>
+    <button class="btn btn-ghost" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="container adm-main">
+  <!-- بوابة الدخول -->
+  <section class="panel gate" id="gate">
+    <h1>دخول الأدمن</h1>
+    <p class="muted">الصفحة دي ليك إنت بس يا ادهم. الدخول بتوكن GitHub محدود الصلاحية للريبو ده بس، عشان قرارات الإظهار والإخفاء تتحفظ فعليًا على الموقع المنشور. التوكن بيقعد في جلسة المتصفح الحالية بس، ومش بيتحفظ في الموقع ولا بيتبعت لأي مكان غير GitHub.</p>
+
+    <details class="howto">
+      <summary>إزاي أعمل التوكن؟ (مرة واحدة)</summary>
+      <ol>
+        <li>افتح GitHub وروح على <bdi>Settings → Developer settings → Personal access tokens → Fine-grained tokens</bdi> واضغط <bdi>Generate new token</bdi>.</li>
+        <li>في <bdi>Repository access</bdi> اختار <bdi>Only select repositories</bdi> واختار <bdi>adham-studio</bdi> بس.</li>
+        <li>في <bdi>Permissions → Repository permissions</bdi> خلّي <bdi>Contents</bdi> على <bdi>Read and write</bdi>، وسيب الباقي زي ما هو.</li>
+        <li>اختار مدة انتهاء تناسبك، اعمل التوكن، وانسخه والصقه هنا. ما تبعتهوش لأي حد في المحادثات.</li>
+      </ol>
+    </details>
+
+    <form id="login-form">
+      <label for="token">توكن GitHub</label>
+      <input id="token" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_…" required>
+      <button class="btn btn-dark" type="submit" id="login-btn">ادخل</button>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="gate-alt">
+      <p class="muted">مش عايز تستخدم توكن دلوقتي؟ تقدر تدخل وضع المعاينة والتصدير: هتشوف كل الفيديوهات وتعدّل وتعمل تصدير لملف البيانات، بس الحفظ على الموقع المنشور هيحتاج التوكن أو رفع الملف للريبو.</p>
+      <button class="btn btn-ghost" id="preview-btn" type="button">دخول معاينة وتصدير بس</button>
+    </div>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <section id="panel" hidden>
+    <div class="panel-head">
+      <div>
+        <h1>فيديوهات الموقع</h1>
+        <p class="muted" id="mode-line"></p>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-ghost" id="export-btn" type="button">تصدير JSON</button>
+        <label class="btn btn-ghost file-btn">استيراد JSON<input id="import-file" type="file" accept="application/json,.json" hidden></label>
+        <button class="btn btn-dark" id="save-btn" type="button">حفظ على الموقع</button>
+      </div>
+    </div>
+    <p class="status" id="save-status" role="status" aria-live="polite"></p>
+
+    <div class="stats" id="stats" aria-label="إحصائيات الفيديوهات"></div>
+
+    <div class="toolbar">
+      <input id="adm-q" type="search" placeholder="دوّر في الفيديوهات…" aria-label="بحث في الفيديوهات">
+      <div class="chips" role="group" aria-label="فلتر">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-f="ugc" aria-pressed="false">UGC</button>
+        <button class="chip" type="button" data-f="cin" aria-pressed="false">سينمائي</button>
+        <button class="chip" type="button" data-f="visible" aria-pressed="false">ظاهر</button>
+        <button class="chip" type="button" data-f="hidden" aria-pressed="false">مخفي</button>
+      </div>
+    </div>
+
+    <div class="adm-grid" id="adm-grid"></div>
+    <p class="muted" id="adm-empty" hidden>مفيش فيديوهات مطابقة للبحث أو الفلتر.</p>
+
+    <section class="panel add-panel">
+      <h2>إضافة فيديو جاهز جديد</h2>
+      <p class="muted">الفيديو الجديد بيضاف <strong>مخفي افتراضيًا</strong>، وإنت اللي تقرر إمتى يظهر للناس. ارفع ملف الفيديو نفسه للريبو الأول (في <bdi>assets/video/</bdi>) أو حط رابط مباشر، وبعدين اكتب مساره هنا.</p>
+      <form id="add-form">
+        <div class="form-grid">
+          <label>العنوان<input name="title" required placeholder="مثال: إعلان UGC لمنتج…"></label>
+          <label>القسم
+            <select name="section">
+              <option value="ugc">UGC</option>
+              <option value="cin">سينمائي</option>
+            </select>
+          </label>
+          <label>مسار أو رابط الفيديو<input name="video" required dir="ltr" placeholder="assets/video/u13.mp4"></label>
+          <label>البوستر (اختياري)<input name="poster" dir="ltr" placeholder="assets/poster/u13.jpg"></label>
+          <label>المدة (اختياري)<input name="duration" dir="ltr" placeholder="0:25"></label>
+          <label>شارة (اختياري)<input name="badge" placeholder="جديد"></label>
+          <label class="wide">وصف قصير<input name="desc" placeholder="مناسب لـ…"></label>
+          <label class="wide">وسوم بحث<input name="tags" placeholder="كلمات يدور بيها الزائر"></label>
+        </div>
+        <button class="btn btn-dark" type="submit">ضيف الفيديو (مخفي)</button>
+        <p class="status" id="add-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel note-panel">
+      <h2>حدود الحماية — بصراحة</h2>
+      <p class="muted">الموقع على GitHub Pages (ملفات ثابتة)، فمفيش حماية خادم حقيقية: صفحة الإدارة مش ظاهرة للزوار ومش مفهرسة، والدخول والحفظ بتوكنك إنت بس، والفيديو المخفي مش بيظهر في الموقع ولا البحث ولا العدادات. لكن ملف الفيديو نفسه لو حد عرف رابطه المباشر يقدر يفتحه، وملف البيانات نفسه عام. لو فيديو حساس فعلًا، ما ترفعوش للريبو غير لما تقرر تنشره.</p>
+    </section>
+  </section>
+</main>
+
+<script src="assets/js/admin.js" defer></script>
+</body>
+</html>
