@@ -737,3 +737,29 @@ strong,b{font-weight:800}
 .review-score{display:inline-block;background:rgba(255,246,224,.16);border:1px solid rgba(243,222,172,.55);
   color:#FFE9A8;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:800;margin-inline-start:6px}
 @media (max-width:420px){.review-card{padding:12px 11px 14px}.review-bubble{font-size:14.5px}}
+
+/* ---------- horizontal scroll rows: prices + reviews (shorter page) ---------- */
+.price-grid,.reviews-grid{
+  display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  margin-inline:-18px;padding:18px 18px 20px;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+          mask-image:linear-gradient(to left,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+}
+.price-grid::-webkit-scrollbar,.reviews-grid::-webkit-scrollbar{display:none}
+.reviews-grid{margin-top:2px}
+.price-card{flex:0 0 min(78vw,330px);scroll-snap-align:start}
+.review-card{flex:0 0 min(74vw,310px);scroll-snap-align:start}
+@media (min-width:768px){
+  .price-grid,.reviews-grid{margin-inline:-28px;padding-inline:28px;scroll-padding-inline:28px;gap:16px}
+  .price-card{flex-basis:340px}
+  .review-card{flex-basis:320px}
+}
+/* swipe hint next to the group / section titles */
+.price-group{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.price-group::after,.reviews .sec-head::after{
+  content:'اسحب للتمرير ←';font-family:var(--font-body,inherit);font-size:12.5px;font-weight:700;
+  color:var(--ink-muted);white-space:nowrap}
+.reviews .sec-head{position:relative}
+.reviews .sec-head::after{position:absolute;inset-inline-end:0;top:6px}
