@@ -1,0 +1,37 @@
+name: dar-poster
+on:
+  push:
+    paths:
+      - '.github/workflows/dar-poster.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename poster and update dar-althikr entry
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          src = pathlib.Path('assets/poster/poster.jpg')
+          dst = pathlib.Path('assets/poster/dar-althikr.jpg')
+          if src.exists():
+              src.replace(dst)
+          p = pathlib.Path('assets/data/videos.json')
+          data = json.loads(p.read_text(encoding='utf-8'))
+          for v in data.get('videos', []):
+              if v.get('id') == 'dar-althikr':
+                  v['title'] = 'إعلان تعليمي للأطفال'
+                  v['desc'] = 'مناسب للمدارس والحضانات والمنصات التعليمية لتقديم قصص الأنبياء للأطفال بأسلوب مشوّق.'
+                  v['tags'] = 'تعليمي أطفال أنبياء دار الذكر قصص رحلة مع أنبياء الله'
+                  v['poster'] = 'assets/poster/dar-althikr.jpg'
+                  v['alt'] = 'إعلان تعليمي للأطفال'
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          pathlib.Path('.github/workflows/dar-poster.yml').unlink(missing_ok=True)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'غلاف وعنوان ووصف فيديو دار الذكر: إعلان تعليمي للأطفال'
+          git push
