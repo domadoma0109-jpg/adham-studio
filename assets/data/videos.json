@@ -313,14 +313,14 @@
     {
       "id": "dar-althikr",
       "section": "cin",
-      "title": "رحلة مع أنبياء الله",
-      "desc": "",
-      "tags": "",
+      "title": "إعلان تعليمي للأطفال",
+      "desc": "مناسب للمدارس والحضانات والمنصات التعليمية لتقديم قصص الأنبياء للأطفال بأسلوب مشوّق.",
+      "tags": "تعليمي أطفال أنبياء دار الذكر قصص رحلة مع أنبياء الله",
       "badge": "",
       "duration": "0:34",
       "video": "assets/video/dar-althikr.mp4",
-      "poster": "",
-      "alt": "رحلة مع أنبياء الله",
+      "poster": "assets/poster/dar-althikr.jpg",
+      "alt": "إعلان تعليمي للأطفال",
       "download": "",
       "visible": true
     }
