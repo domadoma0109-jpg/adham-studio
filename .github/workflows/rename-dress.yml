@@ -7,12 +7,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout dbb58d0 -- assets/video/final4.mp4
-          git mv -f assets/video/final4.mp4 assets/video/dress-ugc.mp4
-          git commit -m "Restore dress UGC video as dress-ugc.mp4"
+          python3 - <<'PY'
+          import json
+          p = 'assets/data/videos.json'
+          d = json.load(open(p, encoding='utf-8'))
+          if not any(v.get('id') == 'dress-ugc' for v in d['videos']):
+              d['videos'].append({
+                  'id': 'dress-ugc',
+                  'section': 'ugc',
+                  'title': 'إعلان فستان UGC',
+                  'desc': 'إعلان UGC قصير يعرض فستانًا بأسلوب طبيعي مناسب لبراندات الملابس النسائية.',
+                  'tags': 'فستان ملابس نسائية أزياء UGC إعلان',
+                  'badge': 'جديد',
+                  'duration': '0:23',
+                  'video': 'assets/video/dress-ugc.mp4',
+                  'poster': 'assets/poster/dress-ugc.jpg',
+                  'alt': 'إعلان فستان UGC',
+                  'download': 'dress-ugc.mp4',
+                  'visible': True,
+              })
+              json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+              open(p, 'a', encoding='utf-8').write('\n')
+          PY
+          git add assets/data/videos.json
+          git rm .github/workflows/rename-dress.yml
+          git commit -m "Add dress UGC video to videos.json"
           git push
