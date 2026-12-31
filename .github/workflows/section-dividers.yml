@@ -1,0 +1,52 @@
+name: section-dividers
+on:
+  push:
+    paths:
+      - '.github/workflows/section-dividers.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append section divider styles
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('assets/css/site.css')
+          css = p.read_text(encoding='utf-8')
+          marker = '/* section-dividers-v1 */'
+          if marker not in css:
+              css += '''
+
+          /* section-dividers-v1: clear separation between site sections */
+          main > section[class]{padding-block:clamp(76px,10vw,124px)!important;border-top:2px solid rgba(34,27,58,.12)}
+          main > section.hero{border-top:0;padding-top:clamp(48px,7vw,84px)!important}
+          main > section.trust-stats{padding-block:44px!important;background:#ffffff}
+          main > section.library{background:linear-gradient(180deg,#fdf6e7,#fbf1dc)}
+          main > section.vsec#ugc{background:linear-gradient(180deg,#eaf6ef,#dff0e6)}
+          main > section.vsec#cin{background:linear-gradient(180deg,#efeafd,#e6def9)}
+          main > section.offer{background:linear-gradient(180deg,#fff8ea,#ffefcf)}
+          main > section.how{background:linear-gradient(180deg,#edf4fc,#e0ecf9)}
+          main > section.about{background:linear-gradient(180deg,#fdf0f2,#f9e2e7)}
+          main > section.faq{background:linear-gradient(180deg,#f1f6ee,#e4efe0)}
+          main > section.reviews{background:linear-gradient(180deg,#fff3df,#ffe7c4)}
+          main > section.order{background:linear-gradient(180deg,#eaf6ef,#d9eee1)}
+          main > section.contact{background:linear-gradient(180deg,#efeafd,#e2d9f7)}
+          .sec-head{margin-bottom:44px}
+          .sec-title,.vsec-title,.contact-title{position:relative;padding-bottom:18px}
+          .sec-title::after,.vsec-title::after,.contact-title::after{content:"";display:block;width:88px;height:5px;margin-top:16px;border-radius:999px;background:linear-gradient(90deg,#ffb020,#1fa855)}
+          .hero h1{line-height:1.42!important;margin-bottom:30px!important}
+          .price-grid{padding-top:30px!important}
+          .price-grid--wide{margin-top:26px;padding-top:34px!important}
+          .price-card.is-featured{margin-top:24px!important}
+          '''
+              p.write_text(css, encoding='utf-8')
+          pathlib.Path('.github/workflows/section-dividers.yml').unlink(missing_ok=True)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'فواصل واضحة بين أقسام الموقع وإصلاح شارة الأكثر مرونة وتباعد عنوان الهيرو'
+          git push
