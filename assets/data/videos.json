@@ -309,6 +309,20 @@
       "alt": "شوريل ستوديو أدهم",
       "download": "",
       "visible": true
+    },
+    {
+      "id": "dar-althikr",
+      "section": "cin",
+      "title": "رحلة مع أنبياء الله",
+      "desc": "",
+      "tags": "",
+      "badge": "",
+      "duration": "0:34",
+      "video": "assets/video/dar-althikr.mp4",
+      "poster": "",
+      "alt": "رحلة مع أنبياء الله",
+      "download": "",
+      "visible": true
     }
   ]
 }
