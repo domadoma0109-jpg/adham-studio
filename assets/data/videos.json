@@ -3,6 +3,20 @@
   "note": "مصدر الحقيقة لظهور فيديوهات Adham Studio. عدّل من صفحة الإدارة فقط.",
   "videos": [
     {
+      "id": "studio-intro",
+      "section": "cin",
+      "title": "الفيديو التعريفي",
+      "desc": "",
+      "tags": "",
+      "badge": "",
+      "duration": "0:30",
+      "video": "assets/video/studio-intro.mp4",
+      "poster": "",
+      "alt": "الفيديو التعريفي",
+      "download": "",
+      "visible": true
+    },
+    {
       "id": "u01",
       "section": "ugc",
       "title": "فيلم أنيميشن تعريفي لخدمة محلية",
