@@ -1,0 +1,18 @@
+name: rename-dress
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout dbb58d0 -- assets/video/final4.mp4
+          git mv -f assets/video/final4.mp4 assets/video/dress-ugc.mp4
+          git commit -m "Restore dress UGC video as dress-ugc.mp4"
+          git push
