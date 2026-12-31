@@ -323,6 +323,20 @@
       "alt": "إعلان تعليمي للأطفال",
       "download": "",
       "visible": true
+    },
+    {
+      "id": "dress-ugc",
+      "section": "ugc",
+      "title": "إعلان فستان UGC",
+      "desc": "إعلان UGC قصير يعرض فستانًا بأسلوب طبيعي مناسب لبراندات الملابس النسائية.",
+      "tags": "فستان ملابس نسائية أزياء UGC إعلان",
+      "badge": "جديد",
+      "duration": "0:23",
+      "video": "assets/video/dress-ugc.mp4",
+      "poster": "assets/poster/dress-ugc.jpg",
+      "alt": "إعلان فستان UGC",
+      "download": "dress-ugc.mp4",
+      "visible": true
     }
   ]
 }
