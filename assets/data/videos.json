@@ -337,6 +337,20 @@
       "alt": "إعلان فستان UGC",
       "download": "dress-ugc.mp4",
       "visible": true
+    },
+    {
+      "id": "samsung-ad",
+      "section": "cin",
+      "title": "إعلان موبايل سامسونج",
+      "desc": "",
+      "tags": "سامسونج موبايل samsung إعلان",
+      "badge": "",
+      "duration": "0:28",
+      "video": "assets/video/samsung-ad.mp4",
+      "poster": "assets/poster/samsung-ad.jpg",
+      "alt": "إعلان موبايل سامسونج",
+      "download": "samsung-ad.mp4",
+      "visible": true
     }
   ]
 }
