@@ -1,0 +1,35 @@
+name: samsung-ad
+on:
+  push:
+    paths:
+      - '.github/workflows/samsung-ad.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename video, extract poster, update videos.json
+        run: |
+          set -e
+          if [ -f assets/video/samsung-final4.mp4 ]; then mv assets/video/samsung-final4.mp4 assets/video/samsung-ad.mp4; fi
+          test -f assets/video/samsung-ad.mp4
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          mkdir -p assets/poster
+          ffmpeg -y -ss 3 -i assets/video/samsung-ad.mp4 -frames:v 1 -q:v 3 assets/poster/samsung-ad.jpg
+          python3 - <<'PY'
+          import json
+          p='assets/data/videos.json'
+          d=json.load(open(p,encoding='utf-8'))
+          d['videos']=[v for v in d['videos'] if v.get('id')!='samsung-ad']
+          d['videos'].append({"id":"samsung-ad","section":"cin","title":"إعلان موبايل سامسونج","desc":"","tags":"سامسونج موبايل samsung إعلان","badge":"","duration":"0:28","video":"assets/video/samsung-ad.mp4","poster":"assets/poster/samsung-ad.jpg","alt":"إعلان موبايل سامسونج","download":"samsung-ad.mp4","visible":True})
+          open(p,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          PY
+          rm .github/workflows/samsung-ad.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add Samsung ad video with poster'
+          git push
