@@ -237,7 +237,7 @@
 
   /* ---------- order form -> WhatsApp message (no backend) ---------- */
   var orderForm = $('#order-form');
-  if (orderForm) {
+  var ORDER_PRICES = {'إعلان UGC بشخص يقدّم المنتج|حتى 25 ثانية':[420,1],'إعلان UGC بشخص يقدّم المنتج|حتى 40 ثانية':[700,1],'إعلان سينمائي|حتى 25 ثانية':[280,1],'إعلان سينمائي|حتى 40 ثانية':[560,1],'إعلان سينمائي|حتى 60 ثانية':[980,1],'الباقة المزدوجة (UGC + سينمائي)':[595,2],'الباكدج الشهري':[2400,8]}; function orderPrice() { if (!orderForm) return null; var s = orderForm.elements.service.value; var d = orderForm.elements.duration.value; var q = orderForm.elements.quality ? orderForm.elements.quality.value : '720'; var p = ORDER_PRICES[s + '|' + d] || ORDER_PRICES[s]; if (!p) return null; if (q === '360') return p[0] / 2; if (q === '1080') return p[0] + 200 * p[1]; return p[0]; } function updateOrderPrice() { var el = document.querySelector('#order-price'); if (!el) return; var price = orderPrice(); el.textContent = price == null ? 'السعر: يتحدد على واتساب حسب الاختيار' : 'السعر: ' + price + ' جنيه'; } if (orderForm) { ['service','duration','quality'].forEach(function (n) { var fld = orderForm.elements[n]; if (fld) fld.addEventListener('change', updateOrderPrice); }); updateOrderPrice(); } if (orderForm) {
     orderForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = new FormData(orderForm);
@@ -246,7 +246,7 @@
         'الاسم: ' + (f.get('name') || ''),
         'نوع الخدمة: ' + (f.get('service') || ''),
         'المنتج/المحل: ' + (f.get('product') || ''),
-        'مدة الفيديو: ' + (f.get('duration') || '')
+        'مدة الفيديو: ' + (f.get('duration') || ''), 'جودة الفيديو: ' + (f.get('quality') || '720') + 'p', 'السعر: ' + (orderPrice() == null ? 'يتحدد على واتساب حسب الاختيار' : orderPrice() + ' جنيه')
       ];
       var details = (f.get('details') || '').toString().trim();
       if (details) lines.push('تفاصيل: ' + details);
