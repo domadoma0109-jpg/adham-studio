@@ -351,6 +351,20 @@
       "alt": "إعلان موبايل سامسونج",
       "download": "samsung-ad.mp4",
       "visible": true
+    },
+    {
+      "id": "mauve-dress",
+      "section": "ugc",
+      "title": "إعلان فستان موڤ",
+      "desc": "",
+      "tags": "فستان موڤ ملابس نسائية أزياء UGC إعلان",
+      "badge": "جديد",
+      "duration": "0:30",
+      "video": "assets/video/mauve-dress.mp4",
+      "poster": "assets/poster/mauve-dress.jpg",
+      "alt": "إعلان فستان موڤ",
+      "download": "mauve-dress.mp4",
+      "visible": true
     }
   ]
 }
